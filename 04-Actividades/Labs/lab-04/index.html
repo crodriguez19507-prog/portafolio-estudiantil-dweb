@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+ <!-- PARTE 1 — ESTRUCTURA BÁSICA DEL DOCUMENTO  -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enlazados al mundo de la Ciberseguridad</title>
+    <meta name="author" content="CAMILO RODRIGUEZ IGUALA – 8-860-356">
+    <meta name="description" content="Página de reproducción de video similar a YouTube estructurada con HTML5 semántico.">
+</head>
+<body>
+
+    <!-- PARTE 2 — ENCABEZADO Y BARRA DE NAVEGACIÓN  -->
+    <header>
+        <a href="#">
+            <img src="https://icons-for-free.com/iff/png/512/multimedia+play+video+youtube+icon-1320193503508450230.png" alt="Logo de mi reproductor de YouTube" width="120">
+        </a>
+        <form action="#" role="search">
+            <input type="search" name="q" placeholder="Buscar" required>
+            <button type="submit">Buscar</button>
+        </form>
+        <nav>
+            <ul>
+                <li><a href="#">Inicio</a></li>
+                <li><a href="#">Suscripciones</a></li>
+                <li><a href="#">Mi biblioteca</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- PARTE 3 — REPRODUCTOR DE VIDEO E INFORMACIÓN DEL CANAL -->
+    <main>
+        <section>
+        : <iframe width="640" height="360" src="https://samplelib.com/mp4/sample-5s.mp4" title="Video" allowfullscreen></iframe>
+            
+            <h1>IT vs Ciberseguridad</h1>
+            
+            <p>
+                <span>1,530 vistas</span> • 
+                <time datetime="2026-09-09">9 de septiembre de 2026</time>
+            </p>
+            
+            <div>
+                <img src="https://cdn-icons-png.flaticon.com/128/711/711923.png" alt="Conoce a Cybor" width="48">
+                <span>Canal de Desarrollo Web</span>
+                <button type="button">Suscribirse</button>
+            </div>
+            
+            <p>Este vídeo te mostrará la Introducción al mundo de las Tecnologías de la información. El objetivo principal es brindarte las carreras qué puedes tomar para iniciar tu trabajo.</p>
+        </section>
+
+        <!-- PARTE 4 — FORMULARIO E INTERACCIÓN DE COMENTARIOS -->
+        <section>
+            <h2>Comentarios</h2>
+            
+            <form action="#">
+                <label for="comentario">Agrega tu opinión:</label><br>
+                <textarea id="comentario" name="comentario" rows="3" placeholder="Agrega un comentario público..." required></textarea><br>
+                <button type="submit">Comentar</button>
+            </form>
+
+            <!-- Comentarios -->
+            <article>
+                <img src="https://cdn-icons-png.flaticon.com/128/1076/1076928.png" alt="Avatar de usuario" width="40">
+                <p><strong>Chris Bennet</strong></p>
+                <time datetime="2026-09-08">Hace 1 día</time>
+                <p>Gracias por compartir este vídeo. Me funcionó a la perfección para seleccionar mi carrera de estudio.</p>
+            </article>
+
+            <article>
+                <img src="https://cdn-icons-png.flaticon.com/128/774/774122.png" alt="Avatar de usuario" width="40">
+                <p><strong>Jessica Alba</strong></p>
+                <time datetime="2026-09-07">Hace 2 días</time>
+                <p>Justamente lo que necesitaba para continuar con mi proyecto de Introducción a la Ciberseguridad</p>
+            </article>
+
+            <article>
+                <img src="https://cdn-icons-png.flaticon.com/128/1768/1768400.png" alt="Avatar de usuario" width="40">
+                <p><strong>Anónimo</strong></p>
+                <time datetime="2026-09-05">Hace 4 días</time>
+                <p>No estoy de acuerdo con la explicación. Siento que puede mejorar....</p>
+            </article>
+        </section>
+        
+    </main>
+
+    <!-- PARTE 5 — PANEL DE VIDEOS SUGERIDOS (ASIDE) -->
+    <aside>
+        <h2>Videos sugeridos</h2>
+        
+        <article>
+            <a href="#">
+                <img src="https://static.videezy.com/system/resources/thumbnails/000/006/879/small_2x/careful-lab-samples.jpg?nocache=true&cachebuster=fd3c90ac-cf3b-4a1f-93e4-29c46fb1be49" alt="Miniatura del video sugerido" width="168">
+            </a>
+            <h3>Introducción a Ciberseguridad</h3>
+            <p>Un paso adelante en la ciberdefensa</p>
+        </article>
+
+        <article>
+            <a href="#">
+                <img src="https://mixkit-resized.envatousercontent.com/mixkit/videos/4119/4119-thumb-360-0.jpg?cf_fit=cover&q=85&format=avif&w=460&h=259&s=7adb969bd842b019aa2794a73a7b8920b5c869a29b73261d892cddf6eca05b8a" alt="Miniatura del video sugerido" width="168">
+            </a>
+            <h3>Fundamentos de kali Linux</h3>
+            <p>Conoce los comandos más utilizados en Kali Linux</p>
+        </article>
+
+        <article>
+            <a href="#">
+                <img src="https://mixkit-resized.envatousercontent.com/mixkit/mpel6jo4x8kpnil449j80nulfhrd?cf_fit=cover&q=85&format=avif&w=460&h=259&s=db06b22a7656017f8fcc010873db111bd473c05dd58bced26b0a304b1c4d804b" alt="Miniatura del video sugerido" width="168">
+            </a>
+            <h3>Elige la ruta adecuada de Ciberseguridad</h3>
+            <p>Relaciona la importancia del ciberderecho para salvaguardar el mundo digital</p>
+        </article>
+
+        <article>
+            <a href="#">
+                <img src="https://mixkit-resized.envatousercontent.com/mixkit/videos/4067/4067-thumb-360-0.jpg?cf_fit=cover&q=85&format=avif&w=460&h=259&s=b8f1a174fcbe2c314f651d7ee2cb0e08cc5746c6bb1462a7dac69e38478b6882" alt="Miniatura del video sugerido" width="168">
+            </a>
+            <h3>Amenazas Digitales</h3>
+            <p>Conoce las amenazas digitales</p>
+        </article>
+    </aside>
+
+    <!-- PARTE 6 — PIE DE PÁGINA -->
+    <footer>
+        <ul>
+            <li><a href="#">Acerca de</a></li>
+            <li><a href="#">Prensa</a></li>
+            <li><a href="#">Copyright</a></li>
+            <li><a href="#">Términos</a></li>
+            <li><a href="#">Privacidad</a></li>
+        </ul>
+        <p>&copy; 2026 MiTube Universitario. Todos los derechos reservados.</p>
+    </footer>
+
+</body>
+</html>
