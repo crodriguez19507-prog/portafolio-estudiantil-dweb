@@ -1,1 +1,345 @@
-Sube aquí el enunciado original y tu solución (código) del Lab 02.
+SLaboratorio #2
+
+En grupo de 2 personas.
+
+Requisito: Crear el archivo index.html y pegar el siguiente código.
+
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="author" content="TU NOMBRE Y CÉDULA">
+
+<title>Laboratorio 2 - UTP</title>
+
+<style>
+
+/* Estilos básicos ya listos para que se vea ordenado */
+
+body { font-family: Arial, sans-serif; background: #f3f4f6; padding: 20px; }
+
+.contenedor { max-width: 600px; margin: 0 auto; background: white; padding: 20px; border-radius: 8px; }
+
+.campo { margin-bottom: 12px; }
+
+label { display: block; font-weight: bold; }
+
+input { width: 100%; padding: 8px; box-sizing: border-box; }
+
+table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+
+th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+
+</style>
+
+</head>
+
+<body>
+
+<!-- AQUÍ ES DONDE EMPIEZAN A ESCRIBIR PASO A PASO -->
+
+</body>
+
+</html>
+
+
+Paso 1: Estructura Raíz y Contenedor Principal (Nivel 1 - Esqueleto)
+
+· Acción: Crear y abre el archivo index.html e identifica la etiqueta <body>. Dentro de ella, crea la estructura contenedora principal con un título.
+
+HTML
+
+<body>
+
+<main class="contenedor">
+
+<h1>Portal de Registro Académico</h1>
+
+<!-- Las secciones irán aquí adentro -->
+
+</main>
+
+</body>
+
+· Verificación Visual 1: Guarda el archivo (Ctrl + S), abre index.html en tu navegador y recarga (F5). Debes ver el título principal centrado en la pantalla.
+
+Paso 2: Definir los Bloques de Sección (Nivel 2 - Grandes Contenedores)
+
+· Acción: Dentro de <main>, agrega las etiquetas contenedoras de alto nivel: la etiqueta <form> para la recolección de datos y la etiqueta <table> para el listado.
+
+HTML
+
+<main class="contenedor">
+
+<h1>Portal de Registro Académico</h1>
+
+
+<!-- Bloque 1: Formulario -->
+
+<form action="#" method="POST">
+
+<!-- El contenido del formulario irá aquí -->
+
+</form>
+
+
+<!-- Bloque 2: Tabla -->
+
+<table>
+
+<!-- El contenido de la tabla irá aquí -->
+
+</table>
+
+</main>
+
+· Verificación Visual 2: Recarga el navegador. Visualmente no verás cambios grandes, pero si presionas F12 (DevTools) en la pestaña Elements, verás los dos grandes bloques listos para recibir contenido.
+
+Paso 3: Sub-estructuras Internas (Nivel 3 - Divisiones y Encabezados)
+
+· Acción: Abre el espacio dentro de <form> y de <table> para crear sus subdivisiones internas.
+
+HTML
+
+<!-- Dentro del Formulario: Agregamos un agrupador con título -->
+
+<form action="#" method="POST">
+
+<fieldset>
+
+<legend>Datos del Estudiante</legend>
+
+<!-- Los campos irán aquí adentro -->
+
+</fieldset>
+
+</form>
+
+
+<!-- Dentro de la Tabla: Separamos la cabecera del cuerpo -->
+
+<table>
+
+<thead>
+
+<!-- Las filas de encabezado irán aquí -->
+
+</thead>
+
+<tbody>
+
+<!-- Las filas de datos irán aquí -->
+
+</tbody>
+
+</table>
+
+· Verificación Visual 3: Recarga el navegador. Ahora verás una caja con borde gris (<fieldset>) que dice "Datos del Estudiante" en su marco.
+
+Paso 4: Contenedores de Filas y Grupos (Nivel 4 - Estructura de Campo)
+
+· Acción: Crea los contenedores individuales donde vivirá cada campo y las filas de la tabla.
+
+HTML
+
+<!-- En el Formulario: Prepara los divs para cada grupo de entrada -->
+
+<fieldset>
+
+<legend>Datos del Estudiante</legend>
+
+<div class="campo">
+
+<!-- Aquí irá el Nombre -->
+
+</div>
+
+<div class="campo">
+
+<!-- Aquí irá el Correo -->
+
+</div>
+
+</fieldset>
+
+
+<!-- En la Tabla: Agrega una fila en la cabecera (<thead>) y una en el cuerpo (<tbody>) -->
+
+<thead>
+
+<tr>
+
+<!-- Celdas de títulos aquí -->
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+
+<!-- Celdas de datos aquí -->
+
+</tr>
+
+</tbody>
+
+· Verificación Visual 4: Recarga el navegador. La estructura ya tiene el espacio exacto reservado para recibir la información.
+
+Paso 5: Elementos de Menor Jerarquía y Controles (Nivel 5 - Elementos Hijos Finales)
+
+· Acción: Agrega las etiquetas finales de contenido: enlaza los <label> con los <input> mediante for e id, agrega las celdas <th> / <td> y el botón de envío.
+
+HTML
+
+<!-- FORMULARIO COMPLETO -->
+
+<form action="#" method="POST">
+
+<fieldset>
+
+<legend>Datos del Estudiante</legend>
+
+
+<div class="campo">
+
+<label for="nombre">Nombre Completo:</label>
+
+<input type="text" id="nombre" name="nombre" required>
+
+</div>
+
+
+<div class="campo">
+
+<label for="correo">Correo Electrónico:</label>
+
+<input type="email" id="correo" name="correo" required>
+
+</div>
+
+
+<div class="campo">
+
+<label for="password">Contraseña:</label>
+
+<input type="password" id="password" name="password" required>
+
+</div>
+
+
+
+<button type="submit">Guardar Registro</button>
+
+</fieldset>
+
+</form>
+
+
+<!-- TABLA COMPLETA -->
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Código</th>
+
+<th>Asignatura</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+
+<td>1024</td>
+
+<td>Desarrollo Web</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+· Verificación Visual 5: Recarga el navegador. Verás la interfaz web interactiva final. Si haces clic en el texto de un <label>, el cursor se posicionará automáticamente dentro del <input> correspondiente.
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="TU NOMBRE Y CÉDULA">
+    <title>Laboratorio 2 - UTP</title>
+    <style>
+        /* Estilos básicos ya listos para que se vea ordenado */
+        body { font-family: Arial, sans-serif; background: #f3f4f6; padding: 20px; }
+        .contenedor { max-width: 600px; margin: 0 auto; background: white; padding: 20px; border-radius: 8px; }
+        .campo { margin-bottom: 12px; }
+        label { display: block; font-weight: bold; }
+        input { width: 100%; padding: 8px; box-sizing: border-box; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    </style>
+</head>
+<body>
+<main class="contenedor">
+    <h1>Portal de Registro Académico</h1>
+
+    <!-- Bloque 1: Formulario -->
+    <!-- Dentro del Formulario: Agregamos un agrupador con título -->
+<form action="#" method="POST">
+    <fieldset>
+        <legend>Datos del Estudiante</legend>
+
+        <div class="campo">
+            <label for="nombre">Nombre Completo:</label>
+            <input type="text" id="nombre" name="nombre" required>
+        </div>
+
+        <div class="campo">
+            <label for="correo">Correo Electrónico:</label>
+            <input type="email" id="correo" name="correo" required>
+        </div>
+        <div class="campo">
+            <label for="password">contrasena:</label>
+            <input type="password" id="password" name="nombre" required>
+        </div>
+        <button type="submit">Guardar Registro</button>
+    </fieldset>
+</form>
+
+<!-- Dentro de la Tabla: Separamos la cabecera del cuerpo -->
+<table>
+    <thead>
+        <tr>
+            <th>Código</th>
+            <th>Asignatura</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>1024</td>
+            <td>Desarrollo Web</td>
+        </tr>
+    </tbody>
+</table>
+
+
+</main>
+
+</body>
+
+</html>
+

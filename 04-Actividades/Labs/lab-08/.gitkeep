@@ -1,1 +1,28 @@
-Sube aquí el enunciado original y tu solución (código) del Lab 08.
+Laboratorio #8: Mi primer servidor PHP
+Vence el 18 de octubre de 2026 23:59
+•
+Se permiten varios envíos
+•
+Se cierra el 18 de octubre de 2026 23:59
+Instrucciones
+Modalidad: individual
+
+
+
+Qué debes hacer
+
+Crea tu repositorio desde la plantilla: SarmientoEdu/lab08-php-fundamentos → Use this template → Create a new repository en tu cuenta de GitHub.
+Clónalo en tu equipo y sigue la Guía del laboratorio (2026_Lab8_PHP_README_guia.md, adjunta; también es el README.md de tu repositorio). Ahí están todas las etapas, los requisitos y la rúbrica.
+Para instalar Apache, PHP y la base de datos en Windows o macOS, usa la Guía de instalación (2026_Lab8_Instalacion_Windows_macOS.md, adjunta).
+Trabaja con commits durante la clase, con las etiquetas [E0] a [E4] en el mensaje. Tu último commit debe empezar con [E4].
+Entregable
+La URL de tu repositorio de GitHub (el que creaste desde la plantilla), con el formato https://github.com/tu-usuario/nombre-del-repositorio.
+Si tu repositorio es privado, agrega a tu docente como colaborador.
+
+Importante
+
+Tu nota se calcula automáticamente en la pestaña Actions de tu repositorio, y el docente la confirma después.
+No modifiques las carpetas autograde/ ni .github/.
+Puedes preguntarle al docente cualquier duda durante la clase.
+
+https://github.com/crodriguez19507-prog/lab8-github-CamiloRodriguez?classId=7b99baa8-1521-480e-84af-cda2c4cba4d4&assignmentId=c7672fff-f494-4b00-9175-6da3b388ecdb&submissionId=1e2a432e-fee8-e189-6f86-9a5d22dabcc0

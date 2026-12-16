@@ -1,1 +1,260 @@
-Sube aquí el enunciado original y tu solución (código) del Lab 04.
+  MÓDULO II — DISEÑO WEB CON HTML5 Y CSS3
+Laboratorio: Construcción de una página de reproducción de video
+Asignatura	Desarrollo Web
+Unidad	Unidad I — HTML5
+Modalidad	Individual
+Duración	90 minutos
+Nivel	Intermedio → práctico (consolidación)
+Entregable	Un archivo index.html funcional, abierto y verificado en el navegador
+
+Descripción general
+En este laboratorio construirás, paso a paso, la estructura HTML5 de una página de reproducción de video similar a YouTube: encabezado con navegación y buscador, reproductor de video con información e interacción con el canal, sección de comentarios, panel lateral de videos sugeridos y pie de página. El laboratorio se enfoca únicamente en estructura y semántica HTML5 (sin CSS): el objetivo es que el documento esté correctamente organizado y sea semánticamente válido, no que luzca visualmente idéntico a YouTube.
+Objetivos de aprendizaje
+•	Aplicar la estructura básica de un documento HTML5 (doctype, elemento raíz, metadatos).
+•	Utilizar elementos de secciones y agrupación de contenido para organizar una página compleja.
+•	Incrustar contenido multimedia (video) y utilizar semántica de texto adecuada.
+•	Construir formularios HTML con distintos tipos y atributos de entrada.
+•	Integrar todos los conceptos en un documento único, coherente y funcional.
+Instrucciones generales
+•	Trabajo individual. Tiempo total: 90 minutos (tiempos sugeridos por sección, más abajo).
+•	Crea un único archivo llamado index.html en una carpeta de trabajo.
+•	Usa tus propios recursos libres de derechos: una imagen para el logo, un avatar de canal y miniaturas (thumbnails) para los videos sugeridos. Puedes usar servicios como picsum.photos o placeholder.com si no cuentas con imágenes propias, o alojar tus propios archivos .jpg/.png en la misma carpeta.
+•	Para el reproductor de video, incrusta un video real (por ejemplo, con <iframe> de YouTube en modo embed) o, alternativamente, un archivo de video propio con la etiqueta <video>.
+•	No se requiere CSS: la página se evaluará por su estructura y semántica HTML5, no por su apariencia visual.
+•	Guarda y prueba tu archivo en el navegador después de cada sección para verificar que no existan errores.
+•	Al finalizar cada paso aparece una pista con las etiquetas y atributos sugeridos — intenta primero resolverlo tú mismo antes de mirarla.
+Distribución del tiempo (90 min)
+Sección	Tiempo
+Parte 1 — Estructura base del documento	10 min
+Parte 2 — Encabezado y barra de navegación	15 min
+Parte 3 — Reproductor de video e información del canal	25 min
+Parte 4 — Formulario e interacción de comentarios	15 min
+Parte 5 — Panel de videos sugeridos (aside)	15 min
+Parte 6 — Pie de página y revisión final	10 min
+
+   PARTE 1 — ESTRUCTURA BÁSICA DEL DOCUMENTO (10 min)
+Todo documento HTML5 comienza con una estructura mínima correcta. En esta parte prepararás el esqueleto del archivo.
+Paso 1. Declara el tipo de documento y el elemento raíz en español.
+Etiquetas/atributos: <!DOCTYPE html>, <html lang="es">  —  El atributo lang mejora accesibilidad y SEO.
+Paso 2. Construye la sección <head> con metadatos básicos.
+Etiquetas/atributos: <head>, <meta charset="UTF-8">, <meta name="viewport" content="width=device-width, initial-scale=1.0">, <title>  —  El título debe describir el video, por ejemplo: "Nombre del video - MiTube".
+Importante: Debe incluir las etiquetas meta para los atributos author con su nombre completo y cédula: NOMBRE Y APELLIDO – CEDULA, y la etiqueta meta description con una descripción breve del sitio web.
+Paso 3. Crea el <body> vacío, listo para recibir el resto de la estructura.
+Etiquetas/atributos: <body></body>  —  Todo lo que construyas en las siguientes partes va dentro de este elemento.
+Verifica: abre el archivo en el navegador. La pestaña debe mostrar el título que definiste, aunque la página aún se vea en blanco.
+
+   PARTE 2 — ENCABEZADO Y BARRA DE NAVEGACIÓN (15 min)
+El encabezado de la página contendrá el logo del sitio, una barra de búsqueda y accesos rápidos.
+Paso 1. Dentro de <body>, crea el encabezado principal del sitio.
+Etiquetas/atributos: <header>  —  Este header envuelve el logo, el buscador y los íconos superiores.
+Paso 2. Dentro del header, agrega el logo del sitio como imagen enlazada al inicio.
+Etiquetas/atributos: <a href="#">, <img src="logo.png" alt="Logo de MiTube" width="120">  —  El atributo alt es obligatorio: describe la imagen para accesibilidad.
+Paso 3. Agrega un formulario de búsqueda dentro del header.
+Etiquetas/atributos: <form action="#" role="search">, <input type="search" name="q" placeholder="Buscar" required>, <button type="submit">Buscar</button>  —  type="search" es un tipo de entrada HTML5 pensado justamente para buscadores.
+Paso 4. Agrega una barra de navegación con enlaces de acceso rápido (Inicio, Suscripciones, Mi biblioteca).
+Etiquetas/atributos: <nav>, <ul>, <li>, <a href="#">  —  Usa una lista no ordenada dentro de <nav> para agrupar los enlaces.
+Verifica: al recargar el navegador debes ver el logo, el campo de búsqueda con su botón y los tres enlaces de navegación en la parte superior de la página.
+
+   PARTE 3 — REPRODUCTOR DE VIDEO E INFORMACIÓN DEL CANAL (25 min)
+Esta es la sección central de la página: el video, su título, sus datos y la información del canal que lo publica.
+Paso 1. Define el contenedor principal de la página, distinto del header y del futuro aside/footer.
+Etiquetas/atributos: <main>  —  Debe existir un único <main> por página; agrupa el contenido principal.
+Paso 2. Dentro de <main>, crea una sección dedicada al video y su información.
+Etiquetas/atributos: <section>  —  Esta sección agrupará el reproductor, el título, las estadísticas y los datos del canal.
+Paso 3. Incrusta el video (contenido incrustado).
+Etiquetas/atributos: <iframe width="640" height="360" src="https://www.youtube.com/embed/ID_DEL_VIDEO" title="Video" allowfullscreen></iframe>  —  Alternativa con archivo propio: <video controls width="640"><source src="video.mp4" type="video/mp4"></video>.
+Paso 4. Debajo del video, agrega el título del video como encabezado principal de contenido.
+Etiquetas/atributos: <h1>  —  Solo debe existir un <h1> en toda la página: el título del video.
+Paso 5. Agrega las estadísticas del video (vistas y fecha de publicación) usando semántica de texto adecuada.
+Etiquetas/atributos: <p>, <span>, <time datetime="2026-08-20">  —  <time> es el elemento semántico correcto para fechas; <span> permite aislar el número de vistas para futuros estilos.
+Paso 6. Agrupa la información del canal: avatar, nombre del canal y botón de suscripción.
+Etiquetas/atributos: <div>, <img src="avatar.jpg" alt="Avatar del canal" width="48">, <p> o <span> para el nombre, <button type="button">Suscribirse</button>  —  Usa <div> como contenedor de agrupación genérica ya que no existe una etiqueta semántica específica para este bloque.
+Paso 7. Agrega una breve descripción del video.
+Etiquetas/atributos: <p>  —  Un párrafo simple con 2 o 3 líneas describiendo el contenido del video.
+Verifica: el video debe reproducirse (o mostrarse) correctamente, seguido del título, las estadísticas, los datos del canal y la descripción, en ese orden.
+
+   PARTE 4 — FORMULARIO E INTERACCIÓN DE COMENTARIOS (15 min)
+Agregarás la sección de comentarios: un formulario para publicar uno nuevo y una lista de comentarios existentes.
+Paso 1. Dentro de <main>, crea una nueva sección para los comentarios.
+Etiquetas/atributos: <section>  —  Debe ir después de la sección del video, dentro de <main>.
+Paso 2. Agrega un encabezado de subsección para "Comentarios".
+Etiquetas/atributos: <h2>  —  Usa <h2> porque está un nivel por debajo del <h1> del video.
+Paso 3. Construye el formulario para agregar un comentario nuevo.
+Etiquetas/atributos: <form action="#">, <label for="comentario">, <textarea id="comentario" name="comentario" rows="3" placeholder="Agrega un comentario público..." required></textarea>, <button type="submit">Comentar</button>  —  El <label> debe estar correctamente asociado al <textarea> mediante for/id.
+Paso 4. Lista al menos tres comentarios existentes, cada uno como una unidad de contenido independiente.
+Etiquetas/atributos: <article> (uno por comentario), <img> para el avatar, <p> o <span> para el autor, <time> para la fecha, <p> para el texto del comentario  —  <article> es correcto porque cada comentario tiene sentido por sí solo, independiente del resto de la página.
+Verifica: debes ver el formulario de comentario nuevo seguido de al menos tres comentarios, cada uno con avatar, autor, fecha y texto.
+
+   PARTE 5 — PANEL DE VIDEOS SUGERIDOS (15 min)
+A la par del contenido principal, agregarás un panel lateral con videos recomendados, típico de una página de reproducción.
+Paso 1. Fuera de <main> (como hermano de header, main y footer), crea el contenido lateral relacionado.
+Etiquetas/atributos: <aside>  —  <aside> es el elemento correcto para contenido tangencial/relacionado al principal, como una lista de sugeridos.
+Paso 2. Dentro del aside, agrega un encabezado para la sección.
+Etiquetas/atributos: <h2>  —  Por ejemplo: "Videos sugeridos".
+Paso 3. Lista al menos cuatro videos sugeridos, cada uno como una unidad independiente con miniatura, título y nombre del canal.
+Etiquetas/atributos: <article> (uno por video sugerido), <a href="#">, <img src="thumb1.jpg" alt="Miniatura del video" width="168">, <h3>, <p>  —  Usa <h3> para el título de cada video sugerido: está un nivel por debajo del <h2> del panel.
+Verifica: el panel de sugeridos debe mostrar cuatro videos con su miniatura, título y canal, ubicados junto al contenido principal en el HTML.
+
+   PARTE 6 — PIE DE PÁGINA Y REVISIÓN FINAL (10 min)
+Para cerrar la estructura de la página agregarás el pie de página con información de cierre.
+Paso 1. Crea el pie de página del sitio, fuera de <main>.
+Etiquetas/atributos: <footer>  —  El footer contiene información de cierre: enlaces legales, copyright, redes.
+Paso 2. Agrega una lista de enlaces secundarios (Acerca de, Prensa, Copyright, Términos, Privacidad).
+Etiquetas/atributos: <ul>, <li>, <a href="#">  —  Puedes usar la misma estructura de lista utilizada en la navegación del header.
+Paso 3. Agrega una línea de derechos de autor.
+Etiquetas/atributos: <p>&copy; 2026 MiTube</p>  —  La entidad &copy; genera el símbolo ©.
+Lista de verificación final
+•	El documento inicia con <!DOCTYPE html> y <html lang="es">.
+•	El <head> incluye charset, viewport y title.
+•	Existe un único <header>, un único <main> y un único <footer>.
+•	El <main> contiene la sección del video y la sección de comentarios.
+•	Existe un único <h1> en toda la página (el título del video).
+•	El video está correctamente incrustado y se reproduce/visualiza.
+•	El formulario de búsqueda y el formulario de comentarios funcionan (aceptan texto y tienen botón de envío).
+•	Cada comentario y cada video sugerido están dentro de su propio <article>.
+•	Todas las imágenes tienen atributo alt descriptivo.
+•	El <aside> de sugeridos está fuera de <main>.
+•	El archivo abre sin errores visibles en el navegador.
+
+Fin de las instrucciones del laboratorio para el estudiante.
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+ <!-- PARTE 1 — ESTRUCTURA BÁSICA DEL DOCUMENTO  -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enlazados al mundo de la Ciberseguridad</title>
+    <meta name="author" content="CAMILO RODRIGUEZ IGUALA – 8-860-356">
+    <meta name="description" content="Página de reproducción de video similar a YouTube estructurada con HTML5 semántico.">
+</head>
+<body>
+
+    <!-- PARTE 2 — ENCABEZADO Y BARRA DE NAVEGACIÓN  -->
+    <header>
+        <a href="#">
+            <img src="https://icons-for-free.com/iff/png/512/multimedia+play+video+youtube+icon-1320193503508450230.png" alt="Logo de mi reproductor de YouTube" width="120">
+        </a>
+        <form action="#" role="search">
+            <input type="search" name="q" placeholder="Buscar" required>
+            <button type="submit">Buscar</button>
+        </form>
+        <nav>
+            <ul>
+                <li><a href="#">Inicio</a></li>
+                <li><a href="#">Suscripciones</a></li>
+                <li><a href="#">Mi biblioteca</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- PARTE 3 — REPRODUCTOR DE VIDEO E INFORMACIÓN DEL CANAL -->
+    <main>
+        <section>
+        : <iframe width="640" height="360" src="https://samplelib.com/mp4/sample-5s.mp4" title="Video" allowfullscreen></iframe>
+            
+            <h1>IT vs Ciberseguridad</h1>
+            
+            <p>
+                <span>1,530 vistas</span> • 
+                <time datetime="2026-09-09">9 de septiembre de 2026</time>
+            </p>
+            
+            <div>
+                <img src="https://cdn-icons-png.flaticon.com/128/711/711923.png" alt="Conoce a Cybor" width="48">
+                <span>Canal de Desarrollo Web</span>
+                <button type="button">Suscribirse</button>
+            </div>
+            
+            <p>Este vídeo te mostrará la Introducción al mundo de las Tecnologías de la información. El objetivo principal es brindarte las carreras qué puedes tomar para iniciar tu trabajo.</p>
+        </section>
+
+        <!-- PARTE 4 — FORMULARIO E INTERACCIÓN DE COMENTARIOS -->
+        <section>
+            <h2>Comentarios</h2>
+            
+            <form action="#">
+                <label for="comentario">Agrega tu opinión:</label><br>
+                <textarea id="comentario" name="comentario" rows="3" placeholder="Agrega un comentario público..." required></textarea><br>
+                <button type="submit">Comentar</button>
+            </form>
+
+            <!-- Comentarios -->
+            <article>
+                <img src="https://cdn-icons-png.flaticon.com/128/1076/1076928.png" alt="Avatar de usuario" width="40">
+                <p><strong>Chris Bennet</strong></p>
+                <time datetime="2026-09-08">Hace 1 día</time>
+                <p>Gracias por compartir este vídeo. Me funcionó a la perfección para seleccionar mi carrera de estudio.</p>
+            </article>
+
+            <article>
+                <img src="https://cdn-icons-png.flaticon.com/128/774/774122.png" alt="Avatar de usuario" width="40">
+                <p><strong>Jessica Alba</strong></p>
+                <time datetime="2026-09-07">Hace 2 días</time>
+                <p>Justamente lo que necesitaba para continuar con mi proyecto de Introducción a la Ciberseguridad</p>
+            </article>
+
+            <article>
+                <img src="https://cdn-icons-png.flaticon.com/128/1768/1768400.png" alt="Avatar de usuario" width="40">
+                <p><strong>Anónimo</strong></p>
+                <time datetime="2026-09-05">Hace 4 días</time>
+                <p>No estoy de acuerdo con la explicación. Siento que puede mejorar....</p>
+            </article>
+        </section>
+        
+    </main>
+
+    <!-- PARTE 5 — PANEL DE VIDEOS SUGERIDOS (ASIDE) -->
+    <aside>
+        <h2>Videos sugeridos</h2>
+        
+        <article>
+            <a href="#">
+                <img src="https://static.videezy.com/system/resources/thumbnails/000/006/879/small_2x/careful-lab-samples.jpg?nocache=true&cachebuster=fd3c90ac-cf3b-4a1f-93e4-29c46fb1be49" alt="Miniatura del video sugerido" width="168">
+            </a>
+            <h3>Introducción a Ciberseguridad</h3>
+            <p>Un paso adelante en la ciberdefensa</p>
+        </article>
+
+        <article>
+            <a href="#">
+                <img src="https://mixkit-resized.envatousercontent.com/mixkit/videos/4119/4119-thumb-360-0.jpg?cf_fit=cover&q=85&format=avif&w=460&h=259&s=7adb969bd842b019aa2794a73a7b8920b5c869a29b73261d892cddf6eca05b8a" alt="Miniatura del video sugerido" width="168">
+            </a>
+            <h3>Fundamentos de kali Linux</h3>
+            <p>Conoce los comandos más utilizados en Kali Linux</p>
+        </article>
+
+        <article>
+            <a href="#">
+                <img src="https://mixkit-resized.envatousercontent.com/mixkit/mpel6jo4x8kpnil449j80nulfhrd?cf_fit=cover&q=85&format=avif&w=460&h=259&s=db06b22a7656017f8fcc010873db111bd473c05dd58bced26b0a304b1c4d804b" alt="Miniatura del video sugerido" width="168">
+            </a>
+            <h3>Elige la ruta adecuada de Ciberseguridad</h3>
+            <p>Relaciona la importancia del ciberderecho para salvaguardar el mundo digital</p>
+        </article>
+
+        <article>
+            <a href="#">
+                <img src="https://mixkit-resized.envatousercontent.com/mixkit/videos/4067/4067-thumb-360-0.jpg?cf_fit=cover&q=85&format=avif&w=460&h=259&s=b8f1a174fcbe2c314f651d7ee2cb0e08cc5746c6bb1462a7dac69e38478b6882" alt="Miniatura del video sugerido" width="168">
+            </a>
+            <h3>Amenazas Digitales</h3>
+            <p>Conoce las amenazas digitales</p>
+        </article>
+    </aside>
+
+    <!-- PARTE 6 — PIE DE PÁGINA -->
+    <footer>
+        <ul>
+            <li><a href="#">Acerca de</a></li>
+            <li><a href="#">Prensa</a></li>
+            <li><a href="#">Copyright</a></li>
+            <li><a href="#">Términos</a></li>
+            <li><a href="#">Privacidad</a></li>
+        </ul>
+        <p>&copy; 2026 MiTube Universitario. Todos los derechos reservados.</p>
+    </footer>
+
+</body>
+</html>
+
+

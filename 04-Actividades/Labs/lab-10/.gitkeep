@@ -1,1 +1,21 @@
-Sube aquí el enunciado original y tu solución (código) del Lab 10.
+Laboratorio #10 - Demostrativo Guiado
+Vence el 28 de octubre de 2026 20:30
+•
+Se permiten varios envíos
+•
+Se cierra el 28 de octubre de 2026 23:59
+Instrucciones
+Modalidad: Grupo de 2 personas.
+
+Seguir las instrucciones del documento adjunto.
+
+Entregar únicamente estas 3 evidencias:
+Prueba del Guard (HTTP 403): Captura del navegador intentando ingresar directamente a http://localhost/laboratorio10-php/includes/CalculadoraFinanciera.php mostrando el mensaje de acceso no permitido.
+
+Formulario POST y CSRF: Captura de ejercicio2.php tras enviar el formulario, donde se aprecie la cuota calculada y el bloque con el id resultado-ej2.
+
+Tabla y Cifrado GET: Captura de ejercicio3.php pasando los parámetros en la URL, donde se observe el cuadro con el string cifrado (AES-256-CBC) y la tabla de amortización generada.
+
+URL del repositorio que hicieron el Fork.
+
+https://github.com/crodriguez19507-prog/laboratorio10-php?classId=7b99baa8-1521-480e-84af-cda2c4cba4d4&assignmentId=8b5b32ad-d1cc-4588-ba41-e719aa001e8b&submissionId=ceb49a15-02b4-a56f-fb1b-53d7a6ae4718

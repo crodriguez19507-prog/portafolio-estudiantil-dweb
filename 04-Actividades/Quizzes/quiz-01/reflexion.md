@@ -1,5 +1,7 @@
 # Reflexión Quiz 01
 
-- **Nota aproximada obtenida:**
+- **Nota aproximada obtenida:**No recuerdo
 - **Tema evaluado:**
-- **¿Qué repasarías para mejorar?**
+Modulo II
+- **¿Qué repasarías para mejorar?** 
+Estudiar con anticipacion

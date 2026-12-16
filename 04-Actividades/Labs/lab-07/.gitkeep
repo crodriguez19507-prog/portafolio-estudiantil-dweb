@@ -1,1 +1,153 @@
-Sube aquí el enunciado original y tu solución (código) del Lab 07.
+Laboratorio Práctico: Colaboración en GitHub con CMD y VS Code
+Asignatura: Desarrollo Web
+Módulo: Control de Versiones y Trabajo Colaborativo con Git y GitHub
+Duración: 90 Minutos
+Modalidad: Parejas (Integrante A e Integrante B)
+GUÍA DEL ESTUDIANTE
+Objetivos de Aprendizaje
+	Configurar el entorno global de Git en Windows mediante la consola de comandos (CMD) y Visual Studio Code.
+	Dominar el flujo de trabajo distribuido: clonar, crear ramas (branches), confirmar (commits), subir (push) y sincronizar (pull).
+	Utilizar Visual Studio Code como entorno gráfico para la gestión de Git y resolución visual de conflictos de fusión (merge conflicts).
+	Ejecutar solicitudes de extracción (Pull Requests), revisiones de código (Code Reviews) y fusiones en la plataforma GitHub.
+Distribución del Tiempo (90 Minutos)
+Sección	Contenido Principales	Tiempo
+Parte 1	Configuración inicial de Git en Windows (CMD) y VS Code	15 min
+Parte 2	Clonación del repositorio base y estructura inicial	15 min
+Parte 3	Trabajo en ramas paralelas (Branching) desde VS Code	20 min
+Parte 4	Simulación y resolución de un Conflicto de Fusión (Merge Conflict)	25 min
+Parte 5	Pull Request, Code Review y Verificación Autocalificada	15 min
+
+
+ DESARROLLO DEL LABORATORIO
+PARTE 1: Configuración Inicial en Windows (CMD) (15 min)
+Cada integrante debe abrir la Símbolo del sistema (CMD) en Windows y ejecutar la configuración global de identidad de Git.
+	Abran el menú de inicio de Windows, busquen cmd y presionen Enter.
+	Verifiquen que Git esté instalado correctamente:
+DOS
+git --version
+	Configuren el nombre y correo asociado a su cuenta de GitHub (reemplacen con sus datos reales):
+DOS
+git config --global user.name "TuNombre TuApellido"
+git config --global user.email "tu_correo@utp.ac.pa"
+	Configuren main como la rama predeterminada universal:
+DOS
+git config --global init.defaultBranch main
+	Verifiquen la configuración aplicada:
+DOS
+git config --list
+
+PARTE 2: Clonación del Repositorio y Registro Inicial (15 min)
+En esta parte, un integrante creará el repositorio a partir de la plantilla y agregará al otro como colaborador.
+Paso 2.1: Preparación del Repositorio
+	Integrante A: Ingresa al enlace del repositorio plantilla proporcionado por el docente en GitHub y haz clic en el botón verde Use this template → Create a new repository.
+	Nombra el repositorio: lab-github-parejaXX (reemplaza XX por el número de tu grupo).
+	En la configuración del nuevo repositorio, ve a Settings → Collaborators → Add people e invita al Integrante B utilizando su usuario de GitHub.
+	Integrante B: Revisa tu correo o ingresa a [github.com/tu-usuario/lab-github-parejaXX](https://github.com/tu-usuario/lab-github-parejaXX) para aceptar la invitación.
+Paso 2.2: Clonación desde CMD
+Ambos integrantes deben abrir la terminal CMD en su computadora, navegar a su carpeta de proyectos (ejemplo: C:\Proyectos) y clonar el repositorio:
+DOS
+cd C:\Proyectos
+git clone https://github.com/usuario-integranteA/lab-github-parejaXX.git
+cd lab-github-parejaXX
+Paso 2.3: Apertura en Visual Studio Code
+Abran el proyecto en Visual Studio Code ejecutando desde la consola CMD dentro de la carpeta clonada:
+DOS
+code .
+PARTE 3: Trabajo en Ramas Paralelas (Branching) (20 min)
+Para evitar trabajar directamente sobre la rama principal (main), cada integrante trabajará en su propia rama de características (feature branch).
+Paso 3.1: Creación de Ramas Locales
+	Integrante A (desde la terminal de VS Code o CMD):
+DOS
+git checkout -b feature-integrante-a
+	Integrante B (desde la terminal de VS Code o CMD):
+DOS
+git checkout -b feature-integrante-b
+Paso 3.2: Edición del Archivo de Registro
+Abran el archivo equipo.json en Visual Studio Code y completen el objeto correspondiente a su rol:
+JSON
+{
+  "integrante_a": {
+    "nombre": "Nombre del Integrante A",
+    "github_user": "usuario_github_a",
+    "rol": "Líder de Integración"
+  },
+  "integrante_b": {
+    "nombre": "Nombre del Integrante B",
+    "github_user": "usuario_github_b",
+    "rol": "Desarrollador Secundario"
+  }
+}
+Paso 3.3: Confirmación y Subida (Commit & Push) desde la Interfaz de VS Code
+	Abran el panel de Control de código fuente en la barra lateral izquierda de VS Code (Ctrl + Shift + G).
+	Verán los cambios en la sección Cambios / Changes.
+	Presionen el icono + al lado del archivo equipo.json para prepararlo (Stage Changes).
+	Escriban el mensaje de commit en el cuadro superior: feat: registro de datos de integrante A (o B según corresponda).
+	Presionen el botón Confirmar / Commit.
+	Publiquen la rama al servidor remoto presionando Publicar rama / Publish Branch o desde la terminal:
+DOS
+git push origin feature-integrante-a
+(El Integrante B ejecutará git push origin feature-integrante-b).
+PARTE 4: Provocación y Resolución de Conflictos (Merge Conflict) (25 min)
+En esta fase provocarán deliberadamente un conflicto de fusión en el archivo bitacora.md para aprender a resolverlo usando las herramientas visuales de VS Code.
+Paso 4.1: Provocar el Conflicto
+	Ambos integrantes abran el archivo bitacora.md en la Línea 5.
+	Integrante A escribe en la Línea 5: Estrategia de arquitectura definida por Integrante A.
+	Integrante B escribe en la Línea 5: Estrategia de arquitectura definida por Integrante B.
+	Ambos guardan el archivo, hacen commit y suben sus ramas a GitHub:
+	Integrante A:
+DOS
+git add bitacora.md
+git commit -m "docs: actualiza linea 5 en rama A"
+git push origin feature-integrante-a
+	Integrante B:
+DOS
+git add bitacora.md
+git commit -m "docs: actualiza linea 5 en rama B"
+git push origin feature-integrante-b
+Paso 4.2: Fusión de la Primera Rama
+Integrante A:
+	Ve a GitHub.com, ingresa a la pestaña Pull Requests y presiona New Pull Request.
+	Selecciona la rama base main ← rama compare feature-integrante-a.
+	Haz clic en Create Pull Request, asígnaselo al Integrante B para revisión y presiona Merge Pull Request → Confirm Merge.
+Paso 4.3: Intento de Fusión y Generación del Conflicto
+Integrante B:
+	En tu computadora, cambia a la rama principal main y descarga los cambios que acaba de fusionar el Integrante A:
+DOS
+git checkout main
+git pull origin main
+	Intenta fusionar tu rama local feature-integrante-b dentro de main:
+DOS
+git merge feature-integrante-b
+	¡CONFLICTO GENERADO! La consola mostrará el mensaje:
+CONFLICT (content): Merge conflict in bitacora.md. Automatic merge failed; fix conflicts and then commit the result.
+Paso 4.4: Resolución Visual en Visual Studio Code
+	Abre el archivo bitacora.md en Visual Studio Code.
+	Verás el resaltado especial de conflicto con las opciones flotantes:
+	Accept Current Change (Aceptar cambio actual)
+	Accept Incoming Change (Aceptar cambio entrante)
+	Accept Both Changes (Aceptar ambos cambios)
+	Selecciona Accept Both Changes (Aceptar ambos cambios) para conservar la información de ambos integrantes.
+	Completa la fusión desde la terminal o el panel de Git en VS Code:
+DOS
+git add bitacora.md
+git commit -m "fix: resuelve conflicto de fusion en bitacora.md"
+git push origin main
+PARTE 5: Sincronización Final y Evaluación (15 min)
+	Integrante A sincroniza su repositorio local para obtener la versión final resuelta:
+DOS
+git checkout main
+git pull origin main
+	Verifiquen que en GitHub.com la rama main contenga:
+	El archivo equipo.json completado con los datos de ambos estudiantes.
+	El archivo bitacora.md con el conflicto resuelto correctamente.
+	El sistema GitHub Actions evaluará de forma automática el repositorio y asignará la calificación sobre 100 PTS.
+
+
+
+ RÚBRICA DE EVALUACIÓN AUTOMÁTICA (100 PTS)
+Criterio	Puntuación	Descripción
+Configuración de Integrantes (equipo.json)	20 pts	Los datos de ambos integrantes están registrados correctamente en el archivo JSON.
+Múltiples Autores en Commits	20 pts	El historial de Git registra commits firmados por dos cuentas de correo/usuarios distintos.
+Uso Correcto de Ramas (Branching)	20 pts	Existencia e integración de al menos 2 ramas de características distintas a main.
+Resolución de Conflicto (bitacora.md)	20 pts	El archivo bitacora.md contiene las aportaciones combinadas de ambos estudiantes sin marcas de conflicto (<<<<<<<, =======, >>>>>>>).
+Ejecución y Flujo en GitHub Actions	20 pts	Cumplimiento del flujo de trabajo sin errores de sintaxis y aprobación de las pruebas automatizadas.
